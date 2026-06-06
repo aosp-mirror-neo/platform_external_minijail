@@ -34,6 +34,7 @@
  * build errors on such broken systems.
  */
 #undef BLKTRACESETUP
+#undef BLKTRACESETUP2
 #undef FS_IOC_FIEMAP
 
 /* The old glibc bundled with the Android host toolchain is missing some ioctl
@@ -77,4 +78,12 @@ struct fscrypt_policy_v1 {
 
 #if !defined(MADV_FREE)
 #define MADV_FREE 8
+#endif
+
+#if !defined(MADV_GUARD_INSTALL)
+#define MADV_GUARD_INSTALL 102
+#endif
+
+#if !defined(MADV_GUARD_REMOVE)
+#define MADV_GUARD_REMOVE 103
 #endif
